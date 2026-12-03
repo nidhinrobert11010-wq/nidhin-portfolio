@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <style>
+    #favicon {
+      fill: #111;
+      @media (prefers-color-scheme: dark) {
+        fill: #fff;
+      }
+    }
+  </style>
+  <path
+    id="favicon"
+    d="M3 14h7.8v22L45.2 49H53V14h-7.8V27L10.8 14H3Z"
+  />
+</svg>

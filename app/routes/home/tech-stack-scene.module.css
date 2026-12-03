@@ -1,0 +1,288 @@
+.container {
+  --cardWidth: min(200px, 42vw);
+  --cardGap: 24px;
+  --cardHeight: calc(var(--cardWidth) * 1.5);
+
+  position: relative;
+  width: 100%;
+  min-height: 460px;
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition-property: opacity, transform;
+  transition-duration: var(--durationXL);
+  transition-timing-function: var(--bezierFastoutSlowin);
+  transition-delay: 0.2s;
+
+  &[data-visible='true'] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.panel {
+  position: relative;
+  width: 100%;
+  padding: var(--spaceL) var(--spaceM) var(--spaceM);
+  border-radius: 20px;
+  background: color-mix(in lab, var(--background) 88%, transparent);
+  border: 1px solid color-mix(in lab, var(--text) 8%, transparent);
+  overflow: hidden;
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(color-mix(in lab, var(--text) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(
+      90deg,
+      color-mix(in lab, var(--text) 6%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 28px 28px;
+  mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+  pointer-events: none;
+}
+
+.decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.decorShape {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border: 1px solid color-mix(in lab, var(--primary) 20%, transparent);
+  transform: rotate(35deg) translate3d(70%, 10%, 0);
+  opacity: 0.35;
+}
+
+.decorShapeAlt {
+  width: 80px;
+  height: 80px;
+  transform: rotate(15deg) translate3d(-10%, 60%, 0);
+  border-color: color-mix(in lab, var(--text) 15%, transparent);
+}
+
+.header {
+  position: relative;
+  z-index: var(--zIndex1);
+  text-align: center;
+  margin-bottom: var(--spaceL);
+}
+
+.title {
+  margin: 0 0 var(--spaceS);
+  font-size: var(--fontSizeBodyM);
+  font-weight: var(--fontWeightMedium);
+  color: var(--textTitle);
+}
+
+.counter {
+  color: var(--textLight);
+  font-weight: var(--fontWeightRegular);
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: color-mix(in lab, var(--text) 25%, transparent);
+  cursor: pointer;
+  transition:
+    transform var(--durationS) ease,
+    background var(--durationS) ease;
+
+  &[data-active='true'] {
+    background: var(--primary);
+    transform: scale(1.15);
+  }
+}
+
+.viewport {
+  position: relative;
+  z-index: var(--zIndex1);
+  height: calc(var(--cardHeight) + var(--spaceXL));
+  overflow: hidden;
+  perspective: 1200px;
+}
+
+.track {
+  display: flex;
+  gap: var(--cardGap);
+  height: 100%;
+  align-items: center;
+  transition: transform 0.65s var(--bezierFastoutSlowin);
+  will-change: transform;
+  transform: translateX(
+    calc(
+      50% - var(--cardWidth) / 2 - var(--slideIndex) * (var(--cardWidth) + var(--cardGap))
+    )
+  );
+}
+
+.card {
+  position: relative;
+  flex: 0 0 var(--cardWidth);
+  height: var(--cardHeight);
+  border-radius: 18px;
+  border: 1px solid color-mix(in lab, var(--cardAccent) 25%, transparent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spaceS);
+  padding: var(--spaceL) var(--spaceM);
+  text-align: center;
+  transform: scale(0.84);
+  opacity: 0.45;
+  filter: saturate(0.75);
+  transition:
+    transform 0.65s var(--bezierFastoutSlowin),
+    opacity 0.65s var(--bezierFastoutSlowin),
+    filter 0.65s var(--bezierFastoutSlowin),
+    box-shadow 0.65s var(--bezierFastoutSlowin);
+  box-shadow: 0 12px 32px color-mix(in lab, black 35%, transparent);
+
+  &[data-active='true'] {
+    transform: scale(1);
+    opacity: 1;
+    filter: saturate(1);
+    border-color: color-mix(in lab, var(--cardAccent) 70%, transparent);
+    box-shadow:
+      0 0 0 1px color-mix(in lab, var(--cardAccent) 45%, transparent),
+      0 0 28px color-mix(in lab, var(--cardAccent) 35%, transparent),
+      0 20px 40px color-mix(in lab, black 45%, transparent);
+  }
+}
+
+.cardGlow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at 50% 0%,
+    color-mix(in lab, var(--cardAccent) 22%, transparent),
+    transparent 65%
+  );
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.65s ease;
+
+  .card[data-active='true'] & {
+    opacity: 1;
+  }
+}
+
+.logo {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  filter: brightness(0);
+}
+
+.logoLight {
+  filter: brightness(0) invert(1);
+}
+
+.cardName {
+  margin: 0;
+  font-size: var(--fontSizeBodyL);
+  font-weight: var(--fontWeightMedium);
+  color: #ffffff;
+}
+
+.cardMeta {
+  margin: 0;
+  font-size: var(--fontSizeBodyS);
+  color: color-mix(in lab, white 65%, transparent);
+}
+
+.nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: var(--zIndex2);
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 1px solid color-mix(in lab, var(--text) 12%, transparent);
+  background: color-mix(in lab, var(--background) 80%, transparent);
+  color: var(--textTitle);
+  cursor: pointer;
+  transition:
+    background var(--durationS) ease,
+    border-color var(--durationS) ease;
+
+  &:hover {
+    background: color-mix(in lab, var(--primary) 15%, var(--background));
+    border-color: color-mix(in lab, var(--primary) 40%, transparent);
+  }
+}
+
+.navPrev {
+  left: 0;
+}
+
+.navNext {
+  right: 0;
+}
+
+.hint {
+  position: relative;
+  z-index: var(--zIndex1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: var(--spaceS) 0 var(--spaceM);
+  font-size: var(--fontSizeBodyXS);
+  color: var(--textLight);
+}
+
+.activeLabel {
+  position: relative;
+  z-index: var(--zIndex1);
+  margin: 0;
+  padding: var(--spaceS) var(--spaceM);
+  border-radius: 12px;
+  font-size: var(--fontSizeBodyXS);
+  line-height: var(--lineHeightBody);
+  color: var(--textBody);
+  background: color-mix(in lab, var(--text) 5%, transparent);
+  border: 1px solid color-mix(in lab, var(--text) 8%, transparent);
+}
+
+.activePrefix {
+  color: var(--textLight);
+}
+
+@media (--mediaMobile) {
+  .container {
+    --cardWidth: min(180px, 58vw);
+    min-height: 420px;
+  }
+
+  .nav {
+    width: 32px;
+    height: 32px;
+  }
+
+  .activeLabel {
+    font-size: 11px;
+  }
+}
